@@ -1,0 +1,62 @@
+@baseUrl = http://localhost:3333
+
+###
+# 1) Criação de tarefa
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+
+{
+  "title": "Revisar client.http",
+  "description": "Validar cada rota da API após ajustes"
+}
+> {%
+  let payload = null;
+
+  if (response?.body) {
+    if (typeof response.body === 'object') {
+      payload = response.body;
+    } else {
+      try {
+        payload = JSON.parse(response.body);
+      } catch (_parseError) {
+        throw new Error('Não foi possível interpretar a resposta do servidor.');
+      }
+    }
+  }
+
+  const id = payload?.id;
+
+  if (!id) {
+    throw new Error('Resposta não retornou um id válido.');
+  }
+
+  client.global.set('taskId', id);
+%}
+
+###
+# 2) Listagem completa
+GET {{baseUrl}}/tasks
+
+###
+# 3) Listagem com filtros por título/descrição
+@filterTitle = Revisão
+@filterDescription = API
+GET {{baseUrl}}/tasks?title={{filterTitle}}&description={{filterDescription}}
+
+###
+# 4) Atualização parcial (title/description) usando o id armazenado
+PUT {{baseUrl}}/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "title": "Revisão do client.http (atualizada)",
+  "description": "Alterar título e descrição para testar o PUT"
+}
+
+###
+# 5) Alternar status de conclusão
+PATCH {{baseUrl}}/tasks/{{taskId}}/complete
+
+###
+# 6) Exclusão da tarefa criada
+DELETE {{baseUrl}}/tasks/{{taskId}}

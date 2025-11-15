@@ -1,0 +1,25 @@
+{
+  "name": "crud-tarefas-fundametos-nodejs",
+  "version": "1.0.0",
+  "description": "API de gerenciamento de tarefas com importação via CSV",
+  "main": "dist/src/server.js",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p .",
+    "start": "node dist/src/server.js",
+    "preimport:csv": "npm run build --silent",
+    "import:csv": "node dist/scripts/import-csv.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "csv-parse": "^6.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}

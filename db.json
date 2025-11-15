@@ -1,0 +1,36 @@
+{
+  "tasks": [
+    {
+      "id": "62d61113-fbfb-4408-8184-7b6fd9843d5d",
+      "title": "Planejar backlog",
+      "description": "Organizar tarefas priorizadas com base na complexidade.",
+      "completed_at": null,
+      "created_at": "2025-11-15T19:08:18.015Z",
+      "updated_at": "2025-11-15T19:08:18.015Z"
+    },
+    {
+      "id": "4d3ae937-c838-448e-809f-1492da922784",
+      "title": "Ler documentação",
+      "description": "Avançar na leitura do material oficial de TypeScript.",
+      "completed_at": null,
+      "created_at": "2025-11-15T19:08:18.018Z",
+      "updated_at": "2025-11-15T19:08:18.018Z"
+    },
+    {
+      "id": "51ccced6-9be0-461a-8aa3-5b7df2b84bee",
+      "title": "Criar testes básicos",
+      "description": "Definir cenários de teste para a API de tarefas.",
+      "completed_at": null,
+      "created_at": "2025-11-15T19:08:18.021Z",
+      "updated_at": "2025-11-15T19:08:18.021Z"
+    },
+    {
+      "id": "e30df4e5-f660-4d90-89a6-b3a560df45d0",
+      "title": "Revisar código",
+      "description": "Passar um pente-fino nas rotas implementadas.",
+      "completed_at": null,
+      "created_at": "2025-11-15T19:08:18.024Z",
+      "updated_at": "2025-11-15T19:08:18.024Z"
+    }
+  ]
+}
